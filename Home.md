@@ -25,9 +25,10 @@ TaskManager limitations:
 TaskManager is pretty simple and lightweight.  But it is very easy to use.
 # Roadmap
 Where to go from here?
+
 | Simple Example | Basics | The API In-Depth | More Example |
 |--------------|-----------|---------|-------------|
-|[Simple Example](Simple-Example)|[Basis](Basics)|[The API](The-API)|[More Examples](More-Examples)|
+|[Simple Example](Simple-Example)|[Basics](Basics)|[The API](The-API)|[More Examples](More-Examples)|
 |Two blinking lights, with and without TaskManager|How to write basic TaskManager programs, covering most of the API|The whole API, in great depth|Some additional examples, including hardware as needed|
 
 
