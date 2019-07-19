@@ -12,9 +12,9 @@ In a TaskManager program,
 * There is no loop().  TaskManager supplies its own loop().
 * You can have as many individual tasks as you like.  You are limited by only by system memory.
 * A task normally will be called again as soon as its turn comes up.  But a task may also suspend itself for a while until
-** A set time has passed
-** A message has been sent to it by another task
-** A signal has been sent to it by another task
+    * A set time has passed
+    * A message has been sent to it by another task
+    * A signal has been sent to it by another task
 * Tasks may (as just stated) communicate with messages (up to 32 bytes of information) or signals (content-free)
 * Tasks may communicate with tasks running on different Arduinos when they are connected with RF-24 transcievers.  This can be used to create networks of connected devices.
 
@@ -25,6 +25,11 @@ TaskManager limitations:
 TaskManager is pretty simple and lightweight.  But it is very easy to use.
 # Roadmap
 Where to go from here?
+| Simple Example | Basics | The API In-Depth | More Example |
+|--------------|-----------|---------|-------------|
+|[Simple Example](Simple-Example)|[Basis](Basics)|[The API](The-API)|[More Examples](More-Examples)|
+|Two blinking lights, with and without TaskManager|How to write basic TaskManager programs, covering most of the API|The whole API, in great depth|Some additional examples, including hardware as needed|
+
 
 
 
