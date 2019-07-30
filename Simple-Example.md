@@ -2,26 +2,29 @@
 The first task people normally program on an Arduino is blink, Arduino's equivalent of _hello world_.  Here is a slightly modified version of blink:
 
 ```
+#define LED_RED 3
+
 void setup() {
   // initialize digital pin LED_BUILTIN as an output.
-  pinMode(LED_BUILTIN, OUTPUT);
-  digitalWRite(LED_BUILTIN, LOW);
+  pinMode(LED_RED, OUTPUT);
+  digitalWrite(LED_RED, LOW);
 }
 
 // the loop function runs over and over again forever
 // LEDTIME is how long the LED stays on (or off).
-#define LEDDTIME 1000
+#define LEDTIME 1000
 void loop() {
   static bool isLow = true;
-  digitalWrite(LED_BUILTIN, isLow ? HIGH : LOW);   // turn the LED on or off, depending on previous state
+  digitalWrite(LED_RED, isLow ? HIGH : LOW);   // turn the LED on or off, depending on previous state
   isLow = !isLow;                    // set the new state
   delay(LEDTIME);                    // wait for a bit
 }
 ```
 The second example is to blink two LEDs at different rates.  Beginning users find this tricky as, well, it is tricky.  You need to track two timers (when each last blink-change occurred) and call millis() a lot.
 ```
+
 #define LED_1   3
-#define LED_2   4
+#define LED_2   9
 
 void setup() {
   pinMode(LED_1, OUTPUT);
@@ -34,20 +37,20 @@ void setup() {
 #define LED1TIME 1000
 #define LED2TIME 700
 void loop() { 
-  static bool led1LOW = true;
-  static bool led2LOW = true;
+  static bool led1Low = true;
+  static bool led2Low = true;
   static long led1LastTime = millis();
   static long led2LastTime = millis();
   // See if LED1 needs to be flipped, and if so, do it
   if(millis()>led1LastTime+LED1TIME) {
-    digitalWrite(LED1, LED1Low ? HIGH : LOW);   // turn the LED on or off, depending on previous state
-    LED1Low = !LED1Low;                    // set the new state
+    digitalWrite(LED_1, led1Low ? HIGH : LOW);   // turn the LED on or off, depending on previous state
+    led1Low = !led1Low;                    // set the new state
     led1LastTime = millis();
   }
   // see if LED2 needs to be flipped, and if so, do it
   if(millis()>led2LastTime+LED2TIME) {
-    digitalWrite(LED2, LED2Low ? HIGH : LOW);   // turn the LED on or off, depending on previous state
-    LED2Low = !LED2Low;                    // set the new state
+    digitalWrite(LED_2, led2Low ? HIGH : LOW);   // turn the LED on or off, depending on previous state
+    led2Low = !led2Low;                    // set the new state
     led2LastTime = millis();
   }
 }
@@ -57,8 +60,9 @@ Quite a bit messier, as you're trading a simple test-flip-delay for intermixed c
 Here is the TaskManager version:
 ```
 #include <TaskManager.h>
-#define LED1  3
-#define LED2  4
+
+#define LED_1  3
+#define LED_2  9
 
 void setup() {
   pinMode(LED_1, OUTPUT);
@@ -76,7 +80,7 @@ void setup() {
 #define LED1TIME 1000
 void led1Loop() {
   static bool isLow = true;
-  digitalWrite(LED1, isLow ? HIGH : LOW);
+  digitalWrite(LED_1, isLow ? HIGH : LOW);
   isLow = !isLow;
   TaskMgr.yieldDelay(LED1TIME);
 }
@@ -85,7 +89,7 @@ void led1Loop() {
 #define LED2TIME 700
 void led2Loop() {
   static bool isLow = true;
-  digitalWrite(LED2, isLow ? HIGH : LOW);
+  digitalWrite(LED_2, isLow ? HIGH : LOW);
   isLow = !isLow;
   TaskMgr.yieldDelay(LED2TIME);
 }
