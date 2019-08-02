@@ -4,7 +4,7 @@ This page describes how to add a task, and how a task can exit/yield to other ta
 * `TaskMgr.add(byte id, void (*task)())` -- add the specifed task to the set of scheduled tasks
 * `TaskMgr.yield()` -- exit this task.  The task will be rescheduled as soon as other tasks have been given a chance to run.
 * `TaskMgr.yieldDelay(long ms)` -- exit this task, do not return for ms milliseconds.  Other tasks will run.
-# Adding a Task
+## Adding a Task
 The simplest way to define and use a task is to define the procedure
 ```
 void myTask() {
