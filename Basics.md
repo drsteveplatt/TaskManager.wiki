@@ -1,41 +1,7 @@
 # Overview
 # TaskManager, Group by Group
 
-# Basic TaskManager
-We have seen basic examples of how a single task looks like `void loop()`, how to write a program that has two tasks by writing two `loop`-like procedures, and how to tell `TaskManager` to run the loops.
-This page describes all of the concepts behind the basic `TaskManager` library -- how to create tasks as well as how to control tasks and get tasks to communicate and control each other.
-# Basic Declaration
-**TaskManager** is the name of the package.  Within TaskManager, there is a single global variable `TaskMgr` that manages all tasks.  `TaskMgr`'s methods (function calls) are used to perform various operations.
-## Adding a Task
-The simplest way to define and use a task is to define the procedure
-```
-void myTask() {
-   // do some simple activity
-}
-```
-and, within `void setup()`, add the task:
-```
-void setup() {
-    // other initializations
-    ...
-    // set up tasks
-    TaskMgr.add(1,myTask);
-    // anything else you want to do
-}
-```
-The parameters to `TaskMgr.add(byte id, void (*task)())` are
-* `byte id` -- a unique value identifying the task. It should be in the range 1-223.  Incorrect or duplicate values are not caught.
-* `void (*task)()` -- the name of the task.  A procedure with no parameters that does not return a value.
 
-TaskManager will keep track of all registered tasks.  Each active task will execute in turn.  The task function will run until it exits normally or until some form of `Yield*` is called.
-There is no internal limit to how many tasks you may have.  You are limited solely by the memory of the hardware.
-
-Stylistic guidelines:
-*  Keep the procedure short.  If it runs a long time, other tasks may miss opportunities to catch external events they should be monitoring.
-*  Use `static` local variables to store any data that needs to be retained between run-cycles.  An example is the state of the LED in the LED sample program.
-## Exiting and Yielding
-When the task exits "at the bottom" or through the use of `return`, control is returned to the TaskManager core.  The TaskManager core will then invoke the next active task in sequence.
-If you need to exit in the middle of the task's code, you can either `return` or call `TaskMgr.yield();`.  They are effectively equivalent.  Note that the next time the task is invoked, it will restart at the _top_ of the task's code, not at the next statement after the `TaskMgr.yield();` statement.  See the Macros page for information on how to resume on the next line.
 # Delay
 The simplest alternative form of yielding is `TaskMgr.yieldDelay(long ms)`.  This is similar to `TaskMgr.yield()` except that the task will be suspended for `ms` milliseconds.  The last LED example on the Simple Example page shows examples of this.
 # Messages and Signals
