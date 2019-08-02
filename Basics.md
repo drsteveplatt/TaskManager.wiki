@@ -7,7 +7,7 @@ This page describes all of the concepts behind the basic `TaskManager` library -
 # Basic Declaration
 **TaskManager** is the name of the package.  Within TaskManager, there is a single global variable `TaskMgr` that manages all tasks.  `TaskMgr`'s methods (function calls) are used to perform various operations.
 # TaskManager, Group by Group
-* [Adding Tasks, Task Flow, and Yielding to Other Tasks](wiki/Adding Tasks, Task Flow, and Yielding to Other Tasks)
+* [Adding Tasks, Task Flow, and Yielding to Other Tasks](Adding-Tasks,-Task-Flow,-and-Yielding-to-Other-Tasks)
 * Messages and Signals
 * Yielding
 * TaskManager Macros
