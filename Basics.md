@@ -10,10 +10,10 @@ This page describes all of the concepts behind the basic `TaskManager` library -
 * [Adding Tasks, Task Flow, and Yielding to Other Tasks](Adding-Tasks,-Task-Flow,-and-Yielding-to-Other-Tasks)
 * [Messages and Signals](Messages-and-Signals)
 * [Auto-Start and Auto-Restart](Auto-Start-and-Auto-Restart)
-* Yielding
-* TaskManager Macros
-* RF-24 communications in TaskManager meshes
-* Miscellaneous Routines
+* [Yielding](Yielding)
+* [TaskManager Macros](TaskManager-Macros)
+* [RF-24 Communications in TaskManager Meshes](RF-24 Communications in TaskManager Meshes)
+* [Miscellaneous Routines](Miscellaneous-Routines)
 
 
 # Messages and Signals
