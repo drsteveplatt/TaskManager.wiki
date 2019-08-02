@@ -1,5 +1,10 @@
+This page describes how to add a task, and how a task can exit/yield to other tasks.
 
-## Adding a Task
+# Routines Discussed
+* `TaskMgr.add(byte id, void (*task)())` -- add the specifed task to the set of scheduled tasks
+* `TaskMgr.yield()` -- exit this task.  The task will be rescheduled as soon as other tasks have been given a chance to run.
+* `TaskMgr.yieldDelay(long ms)` -- exit this task, do not return for ms milliseconds.  Other tasks will run.
+# Adding a Task
 The simplest way to define and use a task is to define the procedure
 ```
 void myTask() {
@@ -34,3 +39,5 @@ If you need to exit in the middle of the task's code, you can either `return` or
 As just discussed, `TaskMgr.yield()` will immediately exit the current task, and operations will continue with the next available task.  `TaskMgr.yield()` is not necessary if it is the last statement in the routine; exiting normally from any task added with `TaskMgr.add(...)` will cause it to be automatically rescheduled.
 The simplest alternative form of yielding is `TaskMgr.yieldDelay(long ms)`.  This is similar to `TaskMgr.yield()` except that the task will be suspended for `ms` milliseconds.  The last LED example on the Simple Example page shows examples of this. `TaskMgr.yiedlDelay(ms)` is the proper way to cause a delay in an operation, for example, to time an LED's blinking.
 There are additional forms of `yield...`'ing.  These will be discussed in the sections on signalling and messaging.
+
+
