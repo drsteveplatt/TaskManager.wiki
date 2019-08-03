@@ -23,12 +23,24 @@ After resuming from a`yield` (for either a signal or a message), a task can call
 A message can retrieve its information by calling `(void*) TaskMgr.getMessage()`.
 ## Yielding for a Message or Signal
 The following are the `yield` routines for signals and messages:
+* `TaskMgr.yieldForSignal(byte signum)` -- the task will exit and will not restart until it receives the designated signal.
+* `TaskMgr.yieldForSignal(byte signum, unsigned long timeout)` -- the task will exit and will not restart until either
+** it receives the designated signal, or
+** `timeout` ms have passed.
+* `TaskMgr.yieldForMessage()` -- the task will exit and will not restart until some other task sends it a message.
+* `TaskMgr.yieldForMessage(unsigned long timeout)` -- the task will exit and will not restart until either
+** it receives a message, or
+** `timeout` ms have passed.
 ## Sending a Message or Signal
 The following methods are used to send signals and messages:
+* `TaskMgr.sendSignal(byte signum)` -- one task that is waiting for signal `signum` will be re-enabled and will run at its next chance.
+* `TaskMgr.sendSignalAll(byte signum)` -- every task that is waiting for signal `signum` will be re-enabled and will run at each task's next chance.
+* `TaskMgr.sendMessage(byte taskId, void* buf, int len)` -- one task that is waiting for a message will be re-enabled and will run at its next chance.  The given binary data will be saved for the task.
+* `TaskMgr.sendMessage(byte taskId, char* message)` -- one task that is waiting for a message will be re-enabled and will run at its next chance.  The given string will be saved for the task.
 ## Additional Routines
 To check to see why a task (that has yielded with a timeout) has been reactivated,
 * `bool TaskMgr.timedOut()` -- return `true` if a timeout period has expired before receiving a message or signal.  Return `false` if a legitimate message or signal has been received.
-* `(void *) TaskMgr.getMessage()` -- return a pointer to the internal buffer containing the message.  The receiving routine is responible for interpreting the message.
+* `(void *) TaskMgr.getMessage()` -- return a pointer to the internal buffer containing the message.  The receiving routine is responible for interpreting the message.  The message buffer is unique for each task, but each task only gets one message buffer.
 * 'TaskMgr.getSource(byte& taskID)` -- return the ID of the task that sent the signal or message.  This is useful if the receiving message needs to generate a reply.
 ## Signal and Message Summaries
 ### Signal
@@ -38,8 +50,15 @@ To check to see why a task (that has yielded with a timeout) has been reactivate
 ** `TaskMgr.sendSignal(signum)` will signal only one of them.
 ** `TaskMgr.sendSignalAll(signum)` will signal all of them.
 * A task can wait for a signal by using `TaskMgr.yieldForSignal(signum)` or `TaskMgr.yieldForSignal(signum, timeout)`.
-* Once a task that is waiting for a signal has received the signal, it will not respondo to that (or any other) signal unless it again calls one of the `TaskMgr.yieldForSignal(...)` variants.
+* Once a task that is waiting for a signal has received and processed the signal, it will not respond to that (or any other) signal unless it again calls one of the `TaskMgr.yieldForSignal(...)` variants.
 ### Message
+* Many tasks may be waiting for messages.
+* The sender will know exactly which task is to receive the message.
+* The sender may send many messages to different tasks.  Each task can store one message.
+* If a task receives more than one message, only the last one will be kept.
+* Messages larger than 29 bytes (strings longer than 28 characters) will be ignored.
+* A task can wait for a signal by using `TaskMgr.yieldForMessage()` or `TaskMgr.yieldForMessage(timeout)`.
+* Once a task that is waiting for a message has received and processed a message, it will not be suspended in wait for more messages unless it again calls one of the `TaskMgr.yieldForMessage(...)` variants.
 ### General
 * If a task receives several messages or signals, all but the last is discarded.
 
