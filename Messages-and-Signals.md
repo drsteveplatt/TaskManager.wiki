@@ -9,10 +9,37 @@ Likewise, a task may send a signal (`TaskMgr.sendSignal(...)`) or a message (`Ta
 * `TaskMgr.sendSignalAll(byte signum)`
 * `TaskMgr.sendMessage(byte taskId, void* buf, int len)`
 * `TaskMgr.sendMessage(byte taskId, char* message)`
-* `TaskMgr.getSource(byte taskId)`
+* `TaskMgr.getSource(byte& taskId)`
 * `void* TaskMgr.getMessage()`
 * `bool timedOut()`
 ## Messages and Signals
+A signal is a simple method of synchronization between processes.  One or more tasks may wait for a named (a byte value in the range [1 239].  (Signals 0 and 240-255 are reserved for internal use.) Any number of tasks may wait for any particular signal.  Two methods are available for yielding for signals, `TaskMgr.yieldForSignal()` and `TaskMgr.yieldForSignal(timeout)`.
+When a different task wishes to generate the signal (for example, when an action is to be performed), it sends the named signal by using `TaskMgr.sendSignal(sigNum)`.  The signal will be sent to the first identified process that is waiting for the particular signal.  Instead, if a task wishes to signal ANY AND ALL of the other tasks waiting fo the signal, it uses `TaskMgr.sendSignalAll(sigNum)`.
+A message is a method for one task to send information to a different task.  Unlike signals, the sender specifies exactly which task (by taskID) is going to receive the message.
+The message can either be a string or a binary structure of up to 29 bytes.  When the message is sent, it is copied to an internal buffer that is available to the receiving task.  The sender may then re-use the storage in the sender's task.
+Much like signals, a sender sends a message by calling either `TaskMgr.sendMessage(taskID, char* str)` or `TaskMgr.sendMessage(taskId, void* buf, int len)`.  Buffers or strings larger than 29 bytes are ignored (not sent).
+Also much like signals, a receiving task will wait for a message by calling `TaskMgr.yieldMessage()` or `TaskMgr.yieldMessage(long timeout)`.  
+After resuming from a`yield` (for either a signal or a message), a task can call `bool TaskMgr.timedOut()` to see if it has a message (return is `false`) or if it resumed because it timed out (return is `true`).
+A message can retrieve its information by calling `(void*) TaskMgr.getMessage()`.
 ## Yielding for a Message or Signal
+The following are the `yield` routines for signals and messages:
 ## Sending a Message or Signal
-## Processing a Message
+The following methods are used to send signals and messages:
+## Additional Routines
+To check to see why a task (that has yielded with a timeout) has been reactivated,
+* `bool TaskMgr.timedOut()` -- return `true` if a timeout period has expired before receiving a message or signal.  Return `false` if a legitimate message or signal has been received.
+* `(void *) TaskMgr.getMessage()` -- return a pointer to the internal buffer containing the message.  The receiving routine is responible for interpreting the message.
+* 'TaskMgr.getSource(byte& taskID)` -- return the ID of the task that sent the signal or message.  This is useful if the receiving message needs to generate a reply.
+## Signal and Message Summaries
+### Signal
+* Many tasks may be waiting for a signal. 
+* The sender will not know which task is going to receive the signal.  
+* The sender will not know if_any_ task has received a signal.
+** `TaskMgr.sendSignal(signum)` will signal only one of them.
+** `TaskMgr.sendSignalAll(signum)` will signal all of them.
+* A task can wait for a signal by using `TaskMgr.yieldForSignal(signum)` or `TaskMgr.yieldForSignal(signum, timeout)`.
+* Once a task that is waiting for a signal has received the signal, it will not respondo to that (or any other) signal unless it again calls one of the `TaskMgr.yieldForSignal(...)` variants.
+### Message
+### General
+* If a task receives several messages or signals, all but the last is discarded.
+
