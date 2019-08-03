@@ -72,4 +72,5 @@ Finally, each YIELD statement updates `__tmNext__` to the `id` value, creates th
 			TaskMgr.yield();				\
 		case n:
 ```
+All of the other `TM_YIELD*(...)` macros are similar to `TM_YIELD(...)` except they include the appropriate additional parameters and invoke the corresponding `Taskmgr.yield*(...)` routine.
 ## Use with Conditionals and Loops
