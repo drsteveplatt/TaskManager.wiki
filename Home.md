@@ -10,12 +10,13 @@ TaskManager calls each independent `loop()`-like procedure a _task_.
 
 In a TaskManager program,
 * There is no loop().  TaskManager supplies its own loop().
+* Your program's task looks almost exactly like a simple Arudino `loop()` procedure.  In the simplest of cases, there is (almost) no change to the program.  The difference is that you can write several independent (or communicating) tasks that look like `loop()` and they will all run together.
 * You can have as many individual tasks as you like.  You are limited by only by system memory.
 * A task normally will be called again as soon as its turn comes up.  But a task may also suspend itself for a while until
     * A set time has passed
     * A message has been sent to it by another task
     * A signal has been sent to it by another task
-* Tasks may (as just stated) communicate with messages (up to 32 bytes of information) or signals (content-free)
+* Tasks may (as just stated) communicate with messages (up to 29 bytes of information) or signals (content-free)
 * Tasks may communicate with tasks running on different Arduinos when they are connected with RF-24 transcievers.  This can be used to create networks of connected devices.
 
 TaskManager limitations:
