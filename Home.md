@@ -2,7 +2,6 @@ Welcome to **TaskManager**, a lightweight, flexible cooperative multi-tasking sy
 
 This wiki is primarily for users of TaskManager, that is, Arduino coders who want to (simply) do more than one thing at a time on their system.
 
-This wiki is a shell at this point.  Content will be added over time.  The wiki will replace other forms of documentation that may have existed in various versions of TaskManager
 ## What is TaskManager?
 TaskManager is a monitor that manages individual `loop()`-like procedures on your Arduino.  In a traditional Arudino program, `loop()` is called over and over.  In a TaskManager program that has (for example) two tasks `myLoop1()` and `myLoop2()`, the two will be called one after another, first `myLoop1()`, then `myLoop2()`, then `myLoop1()`... on and on...
 
