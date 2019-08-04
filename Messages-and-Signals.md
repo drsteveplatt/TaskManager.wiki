@@ -12,6 +12,7 @@ Likewise, a task may send a signal (`TaskMgr.sendSignal(...)`) or a message (`Ta
 * `TaskMgr.getSource(byte& taskId)`
 * `void* TaskMgr.getMessage()`
 * `bool timedOut()`
+
 ## Messages and Signals
 A signal is a simple method of synchronization between processes.  One or more tasks may wait for a named (a byte value in the range [1 239].  (Signals 0 and 240-255 are reserved for internal use.) Any number of tasks may wait for any particular signal.  Two methods are available for yielding for signals, `TaskMgr.yieldForSignal()` and `TaskMgr.yieldForSignal(timeout)`.
 When a different task wishes to generate the signal (for example, when an action is to be performed), it sends the named signal by using `TaskMgr.sendSignal(sigNum)`.  The signal will be sent to the first identified process that is waiting for the particular signal.  Instead, if a task wishes to signal ANY AND ALL of the other tasks waiting fo the signal, it uses `TaskMgr.sendSignalAll(sigNum)`.
@@ -21,6 +22,7 @@ Much like signals, a sender sends a message by calling either `TaskMgr.sendMessa
 Also much like signals, a receiving task will wait for a message by calling `TaskMgr.yieldMessage()` or `TaskMgr.yieldMessage(long timeout)`.  
 After resuming from a`yield` (for either a signal or a message), a task can call `bool TaskMgr.timedOut()` to see if it has a message (return is `false`) or if it resumed because it timed out (return is `true`).
 A message can retrieve its information by calling `(void*) TaskMgr.getMessage()`.
+
 ## Yielding for a Message or Signal
 The following are the `yield` routines for signals and messages:
 * `TaskMgr.yieldForSignal(byte signum)` -- the task will exit and will not restart until it receives the designated signal.
@@ -31,6 +33,8 @@ The following are the `yield` routines for signals and messages:
 * `TaskMgr.yieldForMessage(unsigned long timeout)` -- the task will exit and will not restart until either
 ** it receives a message, or
 ** `timeout` ms have passed.
+Note that a timeout of 0 is interpreted as 'never time out'.
+
 ## Sending a Message or Signal
 The following methods are used to send signals and messages:
 * `TaskMgr.sendSignal(byte signum)` -- one task that is waiting for signal `signum` will be re-enabled and will run at its next chance.
