@@ -58,4 +58,9 @@ Style guideline:
 * If the task needs to perform activities at a regular schedule, use `TaskMgr.addAutoWaitDelay(...)` and exit the task using a `return` statement.
 
 ## Summary
-
+* There are many methods of defining a task.  All relate to how the task is scheduled and rescheduled.
+* The simplest method (`TaskMgr.add(...)`) adds a simple task that will automatically reschedule itself "as soon as possible".
+* There are a number of `add*(...)` methods that specify methods of having a task start automatically suspended, waiting for an event to occur.
+* There are a number of `addAuto*(...)` methods that specify how a task will both start and be rescheduled.  These are useful when writing tasks that are often/always bound to a particular event.
+* When auto-scheduling a task, `return` (or falling through the bottom of the routine) will automatically reschedule the task.  Using a `TaskMgr.yield*(...)` method will overrride the automatic rescheduling.
+* There are subtle timing differences between using `TaskMgr.addAutoWaitDelay(...)` and 'TaskMgr.yieldDelay(...)`.
