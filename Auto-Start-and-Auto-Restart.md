@@ -1,1 +1,23 @@
-Placeholder
+The simplest method of adding/scheduling a new task is by using `TaskMgr.add(...)`.  This schedules a task, and the task is responsible for deciding how it will be rescheduled (as soon as possible, wait for a time, wait for a message, etc.).
+There are additional methods of adding/scheduling tasks, useful when a task needs to start in a particular state (you want it to be waiting for a signal from the start) or when a task will _always_ need to schedule itself to be delayed, wait for a signal, etc.
+This page describes the variants to `TaskMgr.add(...)` and how to use them.
+## Routines Covered
+* `TaskMgr.add(byte taskId, void (*fn)())` -- add a new task that will be scheduled to run as soon as possible.
+* `TaskMgr.addWaitDelay(byte taskId, void (*fn)(), unsigned long ms)` -- add a task whose initial execution will be delayed by ms milliseconds; after that, it will be rescheduled to run as soon as possible.
+* `TaskMgr.addWaitMessage(byte taskId, void (*fn)())` -- add a task whose initial execution will be suspended until receipt of a message; after that, it will be rescheduled to run as soon as possible.
+* `TaskMgr.addWaitMessage(byte taskId, void (*fn)(), unsigned long timeout)` -- add a task whose initial execution will be suspended until receipt of a message or the timeout period (in ms) has passed; after that, it will be rescheduled to run as soon as possible.
+* `TaskMgr.addWaitSignal(byte taskId, void (*fn)())` -- add a task whose initial execution will be suspended until receipt of the designated signal; after that, it will be rescheduled to run as soon as possible.
+* `TaskMgr.addWaitSignal(byte taskId, void (*fn)(), unsigned long ms)` -- add a task whose initial execution will be suspended until receipt of the designated signal or the timeout period (in ms) has passed; after that, it will be rescheduled to run as soon as possible.
+* `TaskMgr.addAutoWaitDelay(byte taskId, void (*fn)(), unsigned long ms)` -- add a task whose initial execution will be delayed by ms milliseconds; after that, it will be normally rescheduled to delay for ms milliseconds before the next execution.
+* `TaskMgr.addAutoWaitDelay(byte taskId, void (*fn)(), unsigned long ms, bool startWaiting)` -- add a task whose initial execution may be delayed by ms milliseconds depending on the value of `startWaiting` (if true, the initial execution is delayed; if false, it will execute as soon as possible). After that, it will be rescheduled to wait for the designated delay (`ms`) before restarting.
+* `TaskMgr.addAutoWaitMessage(byte taskId, void (*fn)())` -- add a task whose initial execution will be suspended until receipt of a message; after that, it will be it will be normally rescheduled to wait until the receipt of another message.
+* `TaskMgr.addAutoWaitMessage(byte taskId, void (*fn)(), unsigned long timeout)` -- add a task whose initial execution will be suspended until either the receipt of a message or until the designated timeout has occurred. After that, it will be it will be normally rescheduled to wait until the receipt of another message.
+* `TaskMgr.addAutoWaitMessage(byte taskId, void (*fn)(), unsigned long timeout, bool startWaiting)` -- add a task whose initial execution may be suspended until receipt of a message depending on the value of `startWaiting` (if true, the initial execution is delayed; if false, it will execute as soon as possible (not waiting for the message)). After that, it will be it will be normally rescheduled to wait until the receipt of another message.
+* `TaskMgr.addAutoWaitSignal(byte taskId, void (*fn)(), byte sigNum)` -- add a task whose initial execution will be suspended until receipt of the designated signal; after that, it will be it will be normally rescheduled to wait until the receipt of another signal.
+* `TaskMgr.addAutoWaitSignal(byte taskId, void (*fn)(), byte sigNum, unsigned long timeout)` -- add a task whose initial execution will be suspended until either the receipt of the designated signal or until the designated timeout has occurred. After that, it will be it will be normally rescheduled to wait until the receipt of another signal.
+* `TaskMgr.addAutoWaitSignal(byte taskId, void (*fn)(), byte sigNum, unsigned long timeout, bool startWaiting)` -- add a task whose initial execution may be suspended until receipt of the designated signal or the timeout has passed, depending on the value of `startWaiting` (if true, the initial execution is delayed; if false, it will execute as soon as possible (not waiting for the signal)). After that, it will be it will be normally rescheduled to wait until the receipt of another signal.
+# All of Those Options!
+# How Does Auto-Restart Work
+# How and When to Use
+# Summary
+
