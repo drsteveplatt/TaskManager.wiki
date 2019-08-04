@@ -21,7 +21,41 @@ The `TaskMgr.add*(...)` methods describe a lot of options to the same basic prem
 * `TaskMgr.add(...)` is the basic method.  The task will be scheduled to run as soon as possible.
 * `..WaitDelay(...)`, `...WaitMessage(...)`, and `...WaitSignal(...)` suspend the initial execution until the designated event.  `...WaitMessage(...)` and '...WaitSignal(...)` have an optional parameter to allow for a designated timeout (in milliseconds).  After the initial execution, it will be rescheduled to start as soon as possible.
 * `...Auto...` methods change the automatic rescheduling to repeat the initially described conditions.  When a task exits, it will be rescheduled to wait for the appropriate time, message, or signal.
+Note that a timeout of 0 is interpreted as 'never time out'.
+
 ## How Does Auto-Restart Work
-## How and When to Use
+This section applies only to tasks that were created using one of the `...Auto...` task addition methods.
+TaskManger stores the task restart conditions with each task.  This includes the restart conditions for the next restart as well as the default restart conditions to use each time.
+When a task exits (either by a normal `return` or using one of the `TaskMgr.yield*(...)` methods), the type of exit is reviewed by the TaskManager core.
+* If it has exited by `return` or "falling through" the bottom of the code, the task will be rescheduled using the `...Auto...`-specified parameters.
+* If it has exited with a `TaskMgr.yield*(...)` method, the rescheduling will be done by whatever was specified in the `TaskMgr.yield*(...)` call.
+* Using a `TaskMgr.yield*(...)` call will only impact the one particular return.  For example, if a task was declared using `TaskMgr.addAutoWaitSignal(...)` and exited on one occurance by using `TaskMgr.yieldDelay(...)`, it will delay for the specified time and then be rescheduled.  On the next time through, if it just used `return` (or fell through the bottom of the routine), it would reschedule itself to wait for the designated signal.
+
+## The Difference Between `addAutoWaitDelay(...)` and `yieldDelay(...)`
+Both `TaskMgr.addAutoWaitDelay(...)` and `TaskMgr.yieldDelay(...)` will reschedule a task to restart after a particular period.  The difference is in how they interpret the use of the specified delay.
+* `TaskMgr.addAutoWaitDelay(1000)` assumes the user wants the task to run at a regular schedule.  As such, it saves the start time of the task, and will reschedule itself to run 1000ms after that start time.
+* `TaskMgr.yieldDelay(1000)` assumes the user wants to wait 1000ms from _now_.  As such, it reschedules the task to run 1000ms after the current time.
+Consider the following two tasks:
+```
+void taskOne() {
+  // added with TaskMgr.addAutoWaitDelay(1, taskOne, 1000)
+  // ... do stuff that takes 500ms
+  // ... and exit normally
+  return;   // not really needed...
+}
+void taskTwo() {
+  // added with TaskMgr.add(2, taskTwo)
+  // ... do stuff that takes 500ms
+  // ...exit with a specified delay
+  TaskMgr.yieldDelay(1000);
+}
+```
+If the first task ran at time=21050, it would spend 500ms processing (to 21550) and then reschedule itself.  The rescheduling would be 1000ms after the start time: 21050+1000, or at 22050.
+If the second task ran at time=31050, it would spend 500ms processing (to 31550) and then be rescheduled with the `TaskMgr.yieldDelay(1000)`.  The rescheduling would be 1000ms after the current time: 31550+1000, or at 32550.
+
+Style guideline: 
+* If the task needs a definite amount of time to interact with a device (a servo, for example), use `TaskMgr.yieldDelay(...)`.
+* If the task needs to perform activities at a regular schedule, use `TaskMgr.addAutoWaitDelay(...)` and exit the task using a `return` statement.
+
 ## Summary
 
