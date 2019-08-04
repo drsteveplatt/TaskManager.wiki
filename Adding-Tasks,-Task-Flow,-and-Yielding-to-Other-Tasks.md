@@ -39,5 +39,6 @@ If you need to exit in the middle of the task's code, you can either `return` or
 As just discussed, `TaskMgr.yield()` will immediately exit the current task, and operations will continue with the next available task.  `TaskMgr.yield()` is not necessary if it is the last statement in the routine; exiting normally from any task added with `TaskMgr.add(...)` will cause it to be automatically rescheduled.
 The simplest alternative form of yielding is `TaskMgr.yieldDelay(long ms)`.  This is similar to `TaskMgr.yield()` except that the task will be suspended for `ms` milliseconds.  The last LED example on the Simple Example page shows examples of this. `TaskMgr.yiedlDelay(ms)` is the proper way to cause a delay in an operation, for example, to time an LED's blinking.
 There are additional forms of `yield...`'ing.  These will be discussed in the sections on signalling and messaging.
+One caveat:  If you are using auto-rescheduling (described on the [Auto Start and Auto Restart](Auto-Start-and-Auto-Restart) page), there is a difference between simply returning and using a `TaskMgr.yield*(...)` routine.  See the page for more details.
 
 
