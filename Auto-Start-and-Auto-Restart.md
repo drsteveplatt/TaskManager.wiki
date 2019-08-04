@@ -16,8 +16,12 @@ This page describes the variants to `TaskMgr.add(...)` and how to use them.
 * `TaskMgr.addAutoWaitSignal(byte taskId, void (*fn)(), byte sigNum)` -- add a task whose initial execution will be suspended until receipt of the designated signal; after that, it will be it will be normally rescheduled to wait until the receipt of another signal.
 * `TaskMgr.addAutoWaitSignal(byte taskId, void (*fn)(), byte sigNum, unsigned long timeout)` -- add a task whose initial execution will be suspended until either the receipt of the designated signal or until the designated timeout has occurred. After that, it will be it will be normally rescheduled to wait until the receipt of another signal.
 * `TaskMgr.addAutoWaitSignal(byte taskId, void (*fn)(), byte sigNum, unsigned long timeout, bool startWaiting)` -- add a task whose initial execution may be suspended until receipt of the designated signal or the timeout has passed, depending on the value of `startWaiting` (if true, the initial execution is delayed; if false, it will execute as soon as possible (not waiting for the signal)). After that, it will be it will be normally rescheduled to wait until the receipt of another signal.
-# All of Those Options!
-# How Does Auto-Restart Work
-# How and When to Use
-# Summary
+## All of Those Options!
+The `TaskMgr.add*(...)` methods describe a lot of options to the same basic premise:  adding a new task to the run-list.
+* `TaskMgr.add(...)` is the basic method.  The task will be scheduled to run as soon as possible.
+* `..WaitDelay(...)`, `...WaitMessage(...)`, and `...WaitSignal(...)` suspend the initial execution until the designated event.  `...WaitMessage(...)` and '...WaitSignal(...)` have an optional parameter to allow for a designated timeout (in milliseconds).  After the initial execution, it will be rescheduled to start as soon as possible.
+* `...Auto...` methods change the automatic rescheduling to repeat the initially described conditions.  When a task exits, it will be rescheduled to wait for the appropriate time, message, or signal.
+## How Does Auto-Restart Work
+## How and When to Use
+## Summary
 
