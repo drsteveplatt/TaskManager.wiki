@@ -15,7 +15,7 @@ In a TaskManager program,
     * A set time has passed
     * A message has been sent to it by another task
     * A signal has been sent to it by another task
-* Tasks may (as just stated) communicate with messages (up to 29 bytes of information) or signals (content-free)
+* Tasks may (as just stated) communicate with messages (up to 29 bytes of information or a 28 character string) or signals (content-free)
 * Tasks may communicate with tasks running on different Arduinos when they are connected with RF-24 transcievers.  This can be used to create networks of connected devices.
 
 TaskManager limitations:
