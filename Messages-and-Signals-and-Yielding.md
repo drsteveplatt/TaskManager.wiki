@@ -1,5 +1,5 @@
 Tasks may communicate with each other through two methods:  _signals_ and _messages_.  A message is a packet of up to 29 bytes of data or a 28 character string.  A signal is a simple "readiness" indicator.  In both cases, the receiving task will wait for a message by using variants of `TaskMgr.yield()`:  `TaskMgr.yieldForSignal(...)` and `TaskMgr.yieldForMessage(...)`.  The `yield*` operations will suspend a task the same way a simple `TaskMgr.yield()` does, except the task will _not_ be re-activated until it receives an appropriate signal or message.
-Likewise, a task may send a signal (`TaskMgr.sendSignal(...)`) or a message (`TaskMgr.sendMessage(...)`).  Sending a message or signal does not block the current task; it merely serves to active the "partner" task.
+Likewise, a task may send a signal (`TaskMgr.sendSignal(...)`) or a message (`TaskMgr.sendMessage(...)`).  Sending a message or signal does not cause the current task to yield control; it merely serves to indicate that the "partner" task may be started.  The task sending the message or signal continue to the next statement after the `TaskMgr.send*(...)` call.
 ## Routines Discussed
 * `TaskMgr.yieldForSignal(byte signum)`
 * `TaskMgr.yieldForSignal(byte signum, unsigned long timeout)`
