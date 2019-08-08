@@ -8,9 +8,8 @@ This page describes all of the concepts behind the basic `TaskManager` library -
 **TaskManager** is the name of the package.  Within TaskManager, there is a single global variable `TaskMgr` that manages all tasks.  `TaskMgr`'s methods (function calls) are used to perform various operations.
 ## TaskManager, Group by Group
 * [Adding Tasks, Task Flow, and Yielding to Other Tasks](Adding-Tasks,-Task-Flow,-and-Yielding-to-Other-Tasks)
-* [Messages and Signals](Messages-and-Signals)
+* [Messages and Signals and Yielding](Messages-and-Signals)
 * [Auto-Start and Auto-Restart](Auto-Start-and-Auto-Restart)
-* [Yielding](Yielding)
 * [TaskManager Macros](TaskManager-Macros)
 * [RF-24 Communications in TaskManager Meshes](RF-24-Communications-in-TaskManager-Meshes)
 * [Miscellaneous Routines](Miscellaneous-Routines)
