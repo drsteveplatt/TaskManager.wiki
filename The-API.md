@@ -15,4 +15,6 @@ TaskManager's API covers a number of different fun ctional areas.  Each is descr
    1. Message size: 29 bytes
    2. Valid User Task IDs  1-239
    3. Valid User Node IDs: 1-239
+   4. Radio Node 0 means "current node"
+
  
