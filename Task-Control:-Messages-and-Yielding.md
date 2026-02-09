@@ -17,7 +17,7 @@ A receiving task will wait for a message by calling `TaskMgr.yieldMessage()` or 
 After resuming from a `yield` (for a message), a task can call `bool TaskMgr.timedOut()` to see if it has a message (return is `false`) or if it resumed because it timed out (return is `true`).
 A message can retrieve its information by calling `(void*) TaskMgr.getMessage()`.
 
-## Yielding for a Message or Signal
+## Yielding for a Message
 The following are the `yield` routines for signals and messages:
 * `TaskMgr.yieldForSignal(byte signum)` -- the task will exit and will not restart until it receives the designated signal.
 * `TaskMgr.yieldForSignal(byte signum, unsigned long timeout)` -- the task will exit and will not restart until either
