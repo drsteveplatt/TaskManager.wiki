@@ -14,12 +14,12 @@ In a TaskManager program,
 * A task normally will be called again as soon as its turn comes up.  But a task may also suspend itself for a while until
     * A set time has passed
     * A message has been sent to it by another task
-    * A signal has been sent to it by another task
-* Tasks may (as just stated) communicate with messages (up to 29 bytes of information or a 28 character string) or signals (content-free)
-* Tasks may communicate with tasks running on different Arduinos when they are connected with RF-24 transcievers.  This can be used to create networks of connected devices.
+* Tasks may (as just stated) communicate with messages (up to 29 bytes of information or a 28 character string in Nano/Mega systems; up to
+246 bytes of information or a 245 character string on ESP32 systems)
+* Tasks may communicate with tasks running on different Arduinos when they are connected with RF-24 transcievers (Nano/Uno and Mega) or using ESP-NOW (ESP-32 systems).  This can be used to create networks of connected devices.
 
 TaskManager limitations:
-* There is no security between tasks.  All data is global, and all data is available to all tasks.
+* There is no security between tasks.  On a node, all data is global, and all data is available to all tasks.
 * A task should not use delay().  This stops everything.  TaskManager has a mechanism so that a task can suspend itself for a set period while allowing other tasks to run, though.
 
 TaskManager is pretty simple and lightweight.  But it is very easy to use.
